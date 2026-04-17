@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Сергиев Посад | Православная карта-план</title>
+    <!-- Leaflet CSS + JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Доп. стили для красивого оформления -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', serif;
+            background: #2c2a24;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .map-header {
+            background: #2a2c1e;
+            color: #f5efcf;
+            padding: 10px 20px;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border-bottom: 3px solid #e6b422;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            z-index: 10;
+        }
+        .title-section h1 {
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+            font-weight: 500;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #f9eec1, #dbb84b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .title-section p {
+            font-size: 0.75rem;
+            color: #cfc792;
+        }
+        .legend-note {
+            background: #3a382a;
+            padding: 5px 12px;
+            border-radius: 40px;
+            display: flex;
+            gap: 16px;
+            font-size: 0.75rem;
+        }
+        .legend-note span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .legend-note i {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .icon-church { background: #d4af37; box-shadow: 0 0 2px gold; }
+        .icon-station { background: #5f7f5c; }
+        .icon-school { background: #b27d40; }
+        .icon-sight { background: #4f7a8c; }
+        .icon-start { background: #e6832e; }
+        
+        #map {
+            flex: 1;
+            width: 100%;
+            background: #dad2b5;
+            z-index: 1;
+        }
+        .custom-popup .leaflet-popup-content-wrapper {
+            background: #fffcf0;
+            border-radius: 14px;
+            border-left: 6px solid #dbb84b;
+            font-family: 'Segoe UI', sans-serif;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .footer-info {
+            background: #1f2219;
+            color: #b9af7a;
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            text-align: center;
+            border-top: 1px solid #57512e;
+        }
+        @media (max-width: 650px) {
+            .title-section h1 { font-size: 1.2rem; }
+            .legend-note { font-size: 0.6rem; gap: 8px; }
+        }
+        .start-marker {
+            filter: drop-shadow(0 0 6px #ffb347);
+        }
+    </style>
+</head>
+<body>
+<div class="map-header">
+    <div class="title-section">
+        <h1>🕍 СЕРГИЕВ ПОСАД • ДУХОВНЫЙ ЦЕНТР</h1>
+        <p>Лавра | Храмы | Вокзалы | Школы | Интерактивный гид</p>
+    </div>
+    <div class="legend-note">
+        <span><i class="icon-church"></i> Храмы & Лавра</span>
+        <span><i class="icon-station"></i> Вокзалы</span>
+        <span><i class="icon-school"></i> Школы</span>
+        <span><i class="icon-sight"></i> Достопримечательности</span>
+        <span><i class="icon-start"></i> 🥞 Блинная гора (Вы здесь)</span>
+    </div>
+</div>
+<div id="map"></div>
+<div class="footer-info">
+    📍 Нажми на любой объект → описание | Маршруты и святыни Сергиева Посада | Отправная точка: Блинная гора
+</div>
+
+<script>
+    (function() 
